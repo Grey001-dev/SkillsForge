@@ -35,7 +35,7 @@ export const getCategory=async(req,res)=>{
         if(categories.length==0){
             return res.status(400).json({message:"No existing category yet"})
         }
-        return res.status(200).json({message:"Successfully fetches categories", category:categories});
+        return res.status(200).json({message:"Successfully fetched categories", category:categories});
     } catch (error) {
         return res.status(500).json({message:"server error"});
     }

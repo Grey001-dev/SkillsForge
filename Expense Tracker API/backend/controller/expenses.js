@@ -93,12 +93,14 @@ export const getExpenses = async (req, res) => {
       take: limit,
       include: { category: true }
     })
-    const total = await prisma.expense.count({ where })
+    const total = await prisma.expense.count({ where });
+    const sum = await prisma.expense.aggregate({ where, _sum: { amount: true } })
 
     return res.status(200).json({
       expenses,
       page,
       total,
+      totalAmount:Number(sum._sum.amount ?? 0),
       totalPages: Math.ceil(total / limit)
     })
   } catch (err) {
